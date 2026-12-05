@@ -262,8 +262,6 @@ Describe 'AC6 - inventory provenance matches the pins it is used for' {
 Describe 'ALCops 1.4.1 bump (#22)' {
     BeforeAll {
         $script:NewIds = @{ AC0033 = 'Info'; AC0034 = 'Info'; AC0035 = 'Warning'; FC0008 = 'Warning'; PC0039 = 'Warning'; PC0040 = 'Warning'; PC0041 = 'Info'; TA0002 = 'Warning' }
-        $script:AppFiles = @('v2/SOCITAS.ruleset.v2.json', 'v2/next/SOCITAS.ruleset.v2.next.json')
-        $script:PinFiles = @('v2/SOCITAS.analyzers.v2.json', 'v2/next/SOCITAS.analyzers.v2.next.json')
         function Rule($file, $id) { (Load $file).rules | Where-Object id -eq $id }
         function InvEntry($id) { foreach ($prop in (Load 'v2/rule-inventory.json').analyzers.PSObject.Properties) { $prop.Value | Where-Object id -eq $id } }
     }

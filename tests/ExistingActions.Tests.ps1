@@ -54,4 +54,27 @@ Describe 'Test-ExistingActions' {
         $r.ExitCode | Should -Be 1
         $r.Output | Should -Match 'LC0098 removed'
     }
+    It 'exits 1 when a ruleset file is deleted' {
+        $repo = New-Repo
+        Remove-Item (Join-Path $repo $script:Files[1])
+        $r = Invoke-Check $repo
+        $r.ExitCode | Should -Be 1
+        $r.Output | Should -Match 'deleted'
+    }
+    It 'compares against BaseRef across several commits, not just the previous one' {
+        $repo = New-Repo
+        Put-Rules $repo $script:Files[1] @(@('AA0001', 'Info'), @('LC0098', 'None'), @('DC0010', 'Hidden'))
+        Invoke-G $repo @('add', '-A'); Invoke-G $repo @('commit', '-q', '-m', 'change action')
+        Put-Rules $repo $script:Files[1] @(@('AA0001', 'Info'), @('LC0098', 'None'), @('DC0010', 'Hidden'), @('DC0011', 'None'))
+        $r = Invoke-Check $repo
+        $r.ExitCode | Should -Be 1
+        $r.Output | Should -Match 'AA0001'
+    }
+    It 'exits 1 and names the id when an existing id is removed from v2/next' {
+        $repo = New-Repo
+        Put-Rules $repo $script:Files[1] @(@('AA0001', 'Warning'), @('DC0010', 'Hidden'))
+        $r = Invoke-Check $repo
+        $r.ExitCode | Should -Be 1
+        $r.Output | Should -Match 'LC0098 removed'
+    }
 }
