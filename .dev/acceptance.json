@@ -1,0 +1,56 @@
+[
+  {
+    "id": "AC1",
+    "ears": "WHEN a PR changes a v2 file and its `next` file to the same content THE SYSTEM SHALL pass the promotion check (covers M1)",
+    "kind": "change",
+    "route": "test_cmd",
+    "status": "failing",
+    "test": null,
+    "evidence": null
+  },
+  {
+    "id": "AC2",
+    "ears": "IF a PR changes a v2 file so it differs from its `next` file both in the PR and on the base branch THEN THE SYSTEM SHALL fail the promotion check and name that file (covers M3)",
+    "kind": "preserve",
+    "route": "test_cmd",
+    "status": "failing",
+    "test": null,
+    "evidence": null
+  },
+  {
+    "id": "AC3",
+    "ears": "IF a PR changes a v1 ruleset file THEN THE SYSTEM SHALL fail the promotion check (covers N1)",
+    "kind": "preserve",
+    "route": "test_cmd",
+    "status": "failing",
+    "test": null,
+    "evidence": null
+  },
+  {
+    "id": "AC4",
+    "ears": "WHEN a PR changes a v2 file to its `next` file on the base branch and also changes that `next` file THE SYSTEM SHALL pass the promotion check (covers M2)",
+    "kind": "preserve",
+    "route": "test_cmd",
+    "status": "failing",
+    "test": null,
+    "evidence": null
+  },
+  {
+    "id": "AC5",
+    "ears": "IF a PR changes a v2 file to the content of a different pair's `next` file THEN THE SYSTEM SHALL fail the promotion check (covers N2)",
+    "kind": "preserve",
+    "route": "test_cmd",
+    "status": "failing",
+    "test": null,
+    "evidence": null
+  },
+  {
+    "id": "AC6",
+    "ears": "WHEN a reader follows the v2 change docs THE SYSTEM SHALL describe both the one-PR route and the preview-first route, including that the one-PR route has no preview / impact report (covers M4)",
+    "kind": "change",
+    "route": "test_cmd",
+    "status": "failing",
+    "test": null,
+    "evidence": null
+  }
+]

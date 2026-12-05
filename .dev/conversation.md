@@ -20,3 +20,4 @@
 - Ambiguity pass: actors clear (any PR) · data scope clear (the three v2/next pairs, v1 pair) · boundaries: deleted v2 / missing next keep failing (existing behaviour, preserve) · errors: offending file named (AC2) · interaction: v1 frozen step and generator/coverage steps unchanged · upgrade: none. No further questions.
 - Docs: v2-aenderungen.md + v2.md stay German (existing docs language); the one-PR route must say it lands without preview/impact report.
 - Spec go (judge ASK, pick Go 0.92) → user: **Go**. Spec frozen 2026-12-05.
+- Verify (§4, Sonnet): no violations. Handoff: acceptance.json AC1-AC6, ac_hash 6412c32fc83782fa.
