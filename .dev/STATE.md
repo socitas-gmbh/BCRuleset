@@ -1,0 +1,19 @@
+ticket: socitas-gmbh/BCRuleset#22
+label: BCRuleset-22
+default_branch: main
+stack: powershell
+build_cmd: none
+test_cmd: pwsh -NoProfile -c "Import-Module Pester -MinimumVersion 5.0; Invoke-Pester -Path ./tests -CI -Output Minimal"
+lint_cmd: none
+baseline: green pester 135 passed 0 failed 1 skipped
+ac_proof: test_cmd
+docs_path: GitHub/socitas-gmbh/BCRuleset/issue-22
+tags: ruleset
+ticket_seen: 2026-12-05T08:44:51Z
+route: spec
+phase: spec-drafted
+last_step: routed
+design_model: opus
+worktree: /home/trto/so-vm/BCRuleset--22-v2-turn-off-dc0011
+updated: 2026-12-05
+state_active_move: error-label-create
