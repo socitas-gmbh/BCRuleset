@@ -9,7 +9,7 @@ baseline: green pester 135 passed 0 failed 1 skipped
 ac_proof: test_cmd
 docs_path: GitHub/socitas-gmbh/BCRuleset/issue-22
 tags: ruleset
-ticket_seen: 2026-12-05T08:44:51Z
+ticket_seen: 2026-12-05T08:44:52Z
 route: spec
 phase: spec-drafted
 last_step: routed
