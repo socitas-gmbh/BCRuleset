@@ -3,7 +3,7 @@
 # Contract assumptions (beyond the task contract):
 #  - The compared state is BaseRef vs HEAD (the tests commit the change, so the working tree equals HEAD).
 #  - "Equals next as of BaseRef" = content of <name>.v2.json at HEAD == content of <name>.v2.next.json at BaseRef,
-#    compared per pair (ruleset, test ruleset, analyzers); a next file changed in the same PR does not count.
+#    compared per pair (ruleset, test ruleset, analyzers); equal to the next file at BaseRef (promotion) OR to the next file at HEAD (one-PR change).
 #  - Offending file names are printed on stdout/stderr (exit 1); exit 0 otherwise.
 #  - Only the 5 governed files matter; any other changed file is irrelevant.
 
@@ -77,6 +77,49 @@ Describe 'Test-V2Promotion - passes' {
     }
 }
 
+Describe 'Test-V2Promotion - one-PR route (v2 and next change together)' {
+    It 'exits 0 when <p>.v2.json and <p>.v2.next.json change to the same content (AC1)' -ForEach @(
+        @{ p = 'SOCITAS.ruleset' }, @{ p = 'SOCITAS.test.ruleset' }, @{ p = 'SOCITAS.analyzers' }) {
+        $repo = New-Repo
+        Put $repo "v2/next/$p.v2.next.json" "$p new"
+        Put $repo "v2/$p.v2.json" "$p new"
+        $r = Invoke-Gate $repo
+        $r.ExitCode | Should -Be 0 -Because $r.Output
+    }
+    It 'exits 0 for a one-PR change of all three pairs' {
+        $repo = New-Repo
+        foreach ($p in $script:Pairs) { Put $repo "v2/next/$p.v2.next.json" "$p new"; Put $repo "v2/$p.v2.json" "$p new" }
+        $r = Invoke-Gate $repo
+        $r.ExitCode | Should -Be 0 -Because $r.Output
+    }
+    It 'exits 1 when v2 equals the next of a DIFFERENT pair changed in the same PR (AC5)' {
+        $repo = New-Repo
+        Put $repo 'v2/next/SOCITAS.analyzers.v2.next.json' 'analyzers new'
+        Put $repo 'v2/SOCITAS.ruleset.v2.json' 'analyzers new'
+        $r = Invoke-Gate $repo
+        $r.ExitCode | Should -Be 1 -Because $r.Output
+        $r.Output | Should -Match ([regex]::Escape('v2/SOCITAS.ruleset.v2.json'))
+    }
+    It 'exits 1 when a v1 change rides along with a valid one-PR change (AC3)' {
+        $repo = New-Repo
+        Put $repo 'v2/next/SOCITAS.ruleset.v2.next.json' 'new'
+        Put $repo 'v2/SOCITAS.ruleset.v2.json' 'new'
+        Put $repo 'SOCITAS.test.ruleset.json' 'v1 changed'
+        $r = Invoke-Gate $repo
+        $r.ExitCode | Should -Be 1 -Because $r.Output
+    }
+    It 'exits 1 naming the file when its next file exists neither in the PR nor on the base' {
+        $repo = New-Repo
+        Remove-Item (Join-Path $repo 'v2/next/SOCITAS.analyzers.v2.next.json')
+        Invoke-G $repo @('add', '-A'); Invoke-G $repo @('commit', '-q', '-m', 'drop next'); Invoke-G $repo @('tag', '-f', 'base')
+        Put $repo 'v2/SOCITAS.analyzers.v2.json' 'x'
+        $r = Invoke-Gate $repo
+        $r.ExitCode | Should -Be 1 -Because $r.Output
+        $r.Output | Should -Match 'exists neither'
+        $r.Output | Should -Match ([regex]::Escape('v2/SOCITAS.analyzers.v2.json'))
+    }
+}
+
 Describe 'Test-V2Promotion - direct edits fail' {
     It 'exits 1 naming <f> when it is changed to something that is not the base next' -ForEach @(
         @{ f = 'v2/SOCITAS.ruleset.v2.json'; p = 'SOCITAS.ruleset' },
@@ -87,10 +130,10 @@ Describe 'Test-V2Promotion - direct edits fail' {
         $r.ExitCode | Should -Be 1 -Because $r.Output
         $r.Output | Should -Match ([regex]::Escape($f))
     }
-    It 'exits 1 when v2 equals a next that was changed in the same PR (not the base next)' {
+    It 'exits 1 naming the file when v2 and next both changed in the PR but differ (AC2)' {
         $repo = New-Repo
-        Put $repo 'v2/next/SOCITAS.ruleset.v2.next.json' 'sneaky'
-        Put $repo 'v2/SOCITAS.ruleset.v2.json' 'sneaky'
+        Put $repo 'v2/next/SOCITAS.ruleset.v2.next.json' 'proposal 2'
+        Put $repo 'v2/SOCITAS.ruleset.v2.json' 'something else'
         $r = Invoke-Gate $repo
         $r.ExitCode | Should -Be 1 -Because $r.Output
         $r.Output | Should -Match ([regex]::Escape('v2/SOCITAS.ruleset.v2.json'))

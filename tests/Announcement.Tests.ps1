@@ -33,3 +33,23 @@ Describe 'AC17 - v2 announcement (docs/v2.md)' {
         $script:text | Should -Match 'SOCITAS\.ruleset\.v2\.next\.json|v2-aenderungen\.md'
     }
 }
+
+Describe 'AC6 - v2 change docs describe both routes' {
+    BeforeAll {
+        $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+        $script:Changes = Get-Content -Raw -LiteralPath (Join-Path $root 'docs/v2-aenderungen.md')
+        $script:Overview = Get-Content -Raw -LiteralPath (Join-Path $root 'docs/v2.md')
+    }
+    It 'v2-aenderungen.md names the one-PR route and the preview-first route' {
+        $script:Changes | Should -Match 'Ein-PR-Route'
+        $script:Changes | Should -Match 'Vorschau-zuerst-Route'
+    }
+    It 'v2-aenderungen.md states the one-PR route has no preview and no impact report' {
+        $script:Changes | Should -Match 'Ein-PR-Route landet \*\*ohne Vorschau und ohne Impact-Report\*\*'
+    }
+    It 'v2.md names both routes and the missing preview of the one-PR route' {
+        $script:Overview | Should -Match 'Ein-PR-Route'
+        $script:Overview | Should -Match 'Vorschau-zuerst-Route'
+        $script:Overview | Should -Match 'Ein-PR-Route\*\*.{0,200}ohne Vorschau'
+    }
+}
