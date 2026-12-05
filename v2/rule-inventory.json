@@ -1,7 +1,7 @@
 {
   "pins": {
     "alCompiler": "18.0.43.1464",
-    "alcops": "1.3.1",
+    "alcops": "1.4.1",
     "socitasCopV2": "1.0.0",
     "testCop": "0.1.0"
   },
@@ -166,6 +166,21 @@
         "id": "AC0032",
         "defaultSeverity": "Info",
         "title": "Unused permission declared"
+      },
+      {
+        "id": "AC0033",
+        "defaultSeverity": "Info",
+        "title": "Send Rest Client requests through an Http Client Handler in this app"
+      },
+      {
+        "id": "AC0034",
+        "defaultSeverity": "Info",
+        "title": "Register a Telemetry Logger in this app"
+      },
+      {
+        "id": "AC0035",
+        "defaultSeverity": "Warning",
+        "title": "Rest Client variable is not initialized with a custom Http Client Handler"
       }
     ],
     "ALCops.DocumentationCop": [
@@ -212,12 +227,17 @@
       {
         "id": "DC0009",
         "defaultSeverity": "Info",
-        "title": "An integration or business event must include XML documentation comments"
+        "title": "Events must include XML documentation comments"
       },
       {
         "id": "DC0010",
         "defaultSeverity": "Info",
         "title": "Internal event must include XML documentation comments"
+      },
+      {
+        "id": "DC0011",
+        "defaultSeverity": "Info",
+        "title": "Pragma that disables warnings should have a comment explaining why"
       }
     ],
     "ALCops.FormattingCop": [
@@ -255,6 +275,11 @@
         "id": "FC0007",
         "defaultSeverity": "Info",
         "title": "Statement blocks should be separated by a blank line"
+      },
+      {
+        "id": "FC0008",
+        "defaultSeverity": "Warning",
+        "title": "The 'then' and 'begin' keywords should end the line"
       }
     ],
     "ALCops.LinterCop": [
@@ -609,6 +634,21 @@
         "id": "PC0038",
         "defaultSeverity": "Info",
         "title": "Not all code paths return a value"
+      },
+      {
+        "id": "PC0039",
+        "defaultSeverity": "Warning",
+        "title": "Translation files must be well-formed"
+      },
+      {
+        "id": "PC0040",
+        "defaultSeverity": "Warning",
+        "title": "TryFunction database write is not rolled back"
+      },
+      {
+        "id": "PC0041",
+        "defaultSeverity": "Info",
+        "title": "Call may write to the database inside a TryFunction"
       }
     ],
     "ALCops.TestAutomationCop": [
@@ -616,6 +656,11 @@
         "id": "TA0001",
         "defaultSeverity": "Info",
         "title": "Global procedures in test codeunits must be test methods"
+      },
+      {
+        "id": "TA0002",
+        "defaultSeverity": "Warning",
+        "title": "Actions cannot be invoked on a part page opened directly through its own TestPage variable"
       }
     ],
     "BusinessCentral.SocitasCopV2": [

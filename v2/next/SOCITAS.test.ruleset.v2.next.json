@@ -862,6 +862,21 @@
       "justification": "Unused permission declared. Entered at the ALCops default severity, to be tightened once measured."
     },
     {
+      "id": "AC0033",
+      "action": "Info",
+      "justification": "Send Rest Client requests through an Http Client Handler in this app. Entered at the ALCops default severity, to be tightened once measured."
+    },
+    {
+      "id": "AC0034",
+      "action": "Info",
+      "justification": "Register a Telemetry Logger in this app. Entered at the ALCops default severity, to be tightened once measured."
+    },
+    {
+      "id": "AC0035",
+      "action": "Warning",
+      "justification": "Rest Client variable is not initialized with a custom Http Client Handler. Entered at the ALCops default severity, to be tightened once measured."
+    },
+    {
       "id": "DC0001",
       "action": "Warning",
       "justification": "Commit() needs a comment to justify its existence. Either a leading or a trailing comment."
@@ -912,6 +927,11 @@
       "justification": "Internal events must include XML documentation comments. Entered at the ALCops default severity, to be tightened once measured."
     },
     {
+      "id": "DC0011",
+      "action": "None",
+      "justification": "Pragma that disables warnings should have a comment explaining why. Disabled by SOCITAS decision: the SOCITAS AL Coding Standards comment rule keeps only XML documentation summaries and comments an analyzer requires, so a comment per pragma is not wanted in app code."
+    },
+    {
       "id": "FC0001",
       "action": "Error",
       "justification": "Procedure or Trigger declaration should not end with semicolon."
@@ -945,6 +965,11 @@
       "id": "FC0007",
       "action": "Info",
       "justification": "Statement blocks should be separated by a blank line. Entered at the ALCops default severity, to be tightened once measured."
+    },
+    {
+      "id": "FC0008",
+      "action": "Warning",
+      "justification": "The 'then' and 'begin' keywords should end the line. Entered at the ALCops default severity, to be tightened once measured."
     },
     {
       "id": "LC0003",
@@ -1292,9 +1317,29 @@
       "justification": "Not all code paths return a value. Entered at the ALCops default severity, to be tightened once measured."
     },
     {
+      "id": "PC0039",
+      "action": "Warning",
+      "justification": "Translation files must be well-formed. Entered at the ALCops default severity, to be tightened once measured."
+    },
+    {
+      "id": "PC0040",
+      "action": "Warning",
+      "justification": "TryFunction database write is not rolled back. Entered at the ALCops default severity, to be tightened once measured."
+    },
+    {
+      "id": "PC0041",
+      "action": "Info",
+      "justification": "Call may write to the database inside a TryFunction. Entered at the ALCops default severity, to be tightened once measured."
+    },
+    {
       "id": "TA0001",
       "action": "Warning",
       "justification": "Global procedures in test codeunits must be test methods. Entered at the ALCops default severity, to be tightened once measured."
+    },
+    {
+      "id": "TA0002",
+      "action": "Warning",
+      "justification": "Actions cannot be invoked on a part page opened directly through its own TestPage variable. Entered at the ALCops default severity, to be tightened once measured."
     },
     {
       "id": "AS0001",

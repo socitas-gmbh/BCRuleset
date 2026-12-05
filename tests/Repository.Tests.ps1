@@ -130,8 +130,8 @@ Describe 'AC5 - analyzer pins' {
 
     It 'v2/SOCITAS.analyzers.v2.json exists' { P 'v2/SOCITAS.analyzers.v2.json' | Should -Exist }
 
-    It 'pins alcops 1.3.1, socitasCopV2 1.0.0, testCop 0.1.0 exactly' {
-        $script:Pins.alcops | Should -BeExactly '1.3.1'
+    It 'pins alcops 1.4.1, socitasCopV2 1.0.0, testCop 0.1.0 exactly' {
+        $script:Pins.alcops | Should -BeExactly '1.4.1'
         $script:Pins.socitasCopV2 | Should -BeExactly '1.0.0'
         $script:Pins.testCop | Should -BeExactly '0.1.0'
     }
@@ -256,5 +256,55 @@ Describe 'AC6 - inventory provenance matches the pins it is used for' {
         $wf = Get-Content -Raw (P '.github/workflows/validate.yml')
         $wf | Should -Match 'Get-RuleInventory\.ps1 -PinsPath v2/next/SOCITAS\.analyzers\.v2\.next\.json'
         $wf | Should -Not -Match 'if \(Test-Path v2/rule-inventory\.next\.json\)'
+    }
+}
+
+Describe 'ALCops 1.4.1 bump (#22)' {
+    BeforeAll {
+        $script:NewIds = @{ AC0033 = 'Info'; AC0034 = 'Info'; AC0035 = 'Warning'; FC0008 = 'Warning'; PC0039 = 'Warning'; PC0040 = 'Warning'; PC0041 = 'Info'; TA0002 = 'Warning' }
+        function Rule($file, $id) { (Load $file).rules | Where-Object id -eq $id }
+        function InvEntry($id) { foreach ($prop in (Load 'v2/rule-inventory.json').analyzers.PSObject.Properties) { $prop.Value | Where-Object id -eq $id } }
+    }
+
+    It 'inventory lists DC0011 and the 8 new ids with the expected ALCops default severity' {
+        (InvEntry 'DC0011').defaultSeverity | Should -BeExactly 'Info'
+        foreach ($id in $script:NewIds.Keys) { (InvEntry $id).defaultSeverity | Should -BeExactly $script:NewIds[$id] -Because $id }
+    }
+
+    # AC1
+    It 'AC1: DC0011 is None in <f> and the justification names the SOCITAS comment rule' -ForEach @(
+        @{ f = 'v2/SOCITAS.ruleset.v2.json' }, @{ f = 'v2/next/SOCITAS.ruleset.v2.next.json' }) {
+        $r = Rule $f 'DC0011'
+        $r | Should -Not -BeNullOrEmpty
+        $r.action | Should -BeExactly 'None'
+        $r.justification | Should -Match 'SOCITAS (AL Coding Standards )?comment rule'
+    }
+
+    # AC2
+    It 'AC2: <f> pins alcops 1.4.1 and keeps the other pins' -ForEach @(
+        @{ f = 'v2/SOCITAS.analyzers.v2.json' }, @{ f = 'v2/next/SOCITAS.analyzers.v2.next.json' }) {
+        $p = Load $f
+        $p.alcops | Should -BeExactly '1.4.1'
+        $p.alCompiler | Should -BeExactly '18.0.43.1464'
+        $p.socitasCopV2 | Should -BeExactly '1.0.0'
+        $p.testCop | Should -BeExactly '0.1.0'
+    }
+
+    # AC5
+    It 'AC5: <id> in <f> has the ALCops default severity and an entered-at-default justification' -ForEach @(
+        foreach ($f in 'v2/SOCITAS.ruleset.v2.json', 'v2/next/SOCITAS.ruleset.v2.next.json') {
+            foreach ($id in 'AC0033', 'AC0034', 'AC0035', 'FC0008', 'PC0039', 'PC0040', 'PC0041', 'TA0002') { @{ f = $f; id = $id } }
+        }) {
+        $r = Rule $f $id
+        $r | Should -Not -BeNullOrEmpty
+        $r.action | Should -BeExactly (InvEntry $id).defaultSeverity
+        $r.justification | Should -Match 'Entered at the ALCops default severity'
+    }
+
+    # AC9
+    It 'AC9: docs/v2.md names ALCops 1.4.1 and not 1.3.1' {
+        $d = Get-Content -Raw (P 'docs/v2.md')
+        $d | Should -Match '\| ALCops \| 1\.4\.1 \|'
+        $d | Should -Not -Match '1\.3\.1'
     }
 }
