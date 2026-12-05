@@ -94,7 +94,7 @@ jobs:
           $b = (Get-Content -Raw "$env:RUNNER_TEMP/test.ruleset.v2.next.json") -replace "`r`n", "`n"
           if ($a -ne $b) { Write-Host '::error::v2/next/SOCITAS.test.ruleset.v2.next.json is not the generator output (never hand-edit it)'; exit 1 }
 
-      - name: v2 promotion only from the next files
+      - name: v2 change must equal its own next file (in this PR or on the base)
         if: github.event_name == 'pull_request'
         shell: pwsh
         run: |
