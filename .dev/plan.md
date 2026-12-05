@@ -1,0 +1,4 @@
+# Plan #22 (architect, condensed)
+Contracts: pins alcops 1.4.1 (+revision 2) in v2 + next; regenerate v2/rule-inventory.json; DC0011 None (justification names the SOCITAS AL Coding Standards comment rule: only XML docs + analyzer-required comments); 8 ids at inventory default, "Entered at the ALCops default severity, to be tightened once measured."; app ruleset byte-identical v2 == next; test rulesets via Build-TestRuleset; docs/v2.md 1.4.1 + revision 2.
+Tests: Repository.Tests.ps1 (AC1,2,5,9 + inventory ids; AC4/AC6 existing); AC7 = tools/Test-ExistingActions.ps1 -BaseRef + tests/ExistingActions.Tests.ps1 (killed mutants: changed action, removed id; added-only passes); AC3/AC8 scripts (Get-RuleInventory diff, Test-V2Promotion -BaseRef origin/main).
+Free choices: AC7 as tool + temp-repo tests, not a permanent CI check (would block later in-place tightening); not wired into validate.yml (N3-neutral).
