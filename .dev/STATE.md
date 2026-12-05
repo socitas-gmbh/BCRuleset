@@ -11,10 +11,11 @@ docs_path: GitHub/socitas-gmbh/BCRuleset/issue-22
 tags: ruleset
 ticket_seen: 2026-12-05T08:44:52Z
 route: spec
-phase: spec-drafted
-last_step: spec
+phase: spec-approved
+last_step: handoff
 design_model: opus
 worktree: /home/trto/so-vm/BCRuleset--22-v2-turn-off-dc0011
 updated: 2026-12-05
 state_active_move: error-label-create
 spec_approved: yes
+ac_hash: 805401d6c7df262b

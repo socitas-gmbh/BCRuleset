@@ -1,0 +1,83 @@
+[
+  {
+    "id": "AC1",
+    "ears": "WHEN the v2 app ruleset and the v2/next app ruleset are read THE SYSTEM SHALL list DC0011 with action None and a justification that names the SOCITAS comment rule (covers M1)",
+    "kind": "change",
+    "route": "test_cmd",
+    "status": "failing",
+    "test": null,
+    "evidence": null
+  },
+  {
+    "id": "AC2",
+    "ears": "WHEN the v2 pins and the v2/next pins are read THE SYSTEM SHALL name ALCops 1.4.1 and keep alCompiler, socitasCopV2 and testCop at their current values (covers M2)",
+    "kind": "change",
+    "route": "test_cmd",
+    "status": "failing",
+    "test": null,
+    "evidence": null
+  },
+  {
+    "id": "AC3",
+    "ears": "WHEN the committed rule inventory is compared with the inventory generated from the v2 pins THE SYSTEM SHALL find them equal (covers M3)",
+    "kind": "change",
+    "route": "script",
+    "status": "failing",
+    "test": null,
+    "evidence": null
+  },
+  {
+    "id": "AC4",
+    "ears": "WHEN the v2 and v2/next app and test rulesets are checked for coverage against the inventory of their pins THE SYSTEM SHALL report coverage ok (covers M1, M4)",
+    "kind": "change",
+    "route": "test_cmd",
+    "status": "failing",
+    "test": null,
+    "evidence": null
+  },
+  {
+    "id": "AC5",
+    "ears": "WHEN any of AC0033, AC0034, AC0035, FC0008, PC0039, PC0040, PC0041, TA0002 is read from the v2 or v2/next app ruleset THE SYSTEM SHALL show the action equal to that id's ALCops default severity, with a justification marking it entered at the default (covers M4)",
+    "kind": "change",
+    "route": "test_cmd",
+    "status": "failing",
+    "test": null,
+    "evidence": null
+  },
+  {
+    "id": "AC6",
+    "ears": "WHEN the v2 and v2/next test rulesets are compared with the test-ruleset generator's output for their app rulesets THE SYSTEM SHALL find them equal (covers M5)",
+    "kind": "change",
+    "route": "test_cmd",
+    "status": "failing",
+    "test": null,
+    "evidence": null
+  },
+  {
+    "id": "AC7",
+    "ears": "IF a rule id that was in the v2 or v2/next app ruleset before this change has a different action after it THEN THE SYSTEM SHALL fail the check and name the id (covers N1)",
+    "kind": "preserve",
+    "route": "test_cmd",
+    "status": "failing",
+    "test": null,
+    "evidence": null
+  },
+  {
+    "id": "AC8",
+    "ears": "WHEN the promotion check runs against the target branch THE SYSTEM SHALL pass, with the v2 files equal to their v2/next files and the v1 files unchanged (covers M6, N2)",
+    "kind": "preserve",
+    "route": "script",
+    "status": "failing",
+    "test": null,
+    "evidence": null
+  },
+  {
+    "id": "AC9",
+    "ears": "WHEN a reader looks up the pinned ALCops version in the v2 docs THE SYSTEM SHALL show 1.4.1 (covers M7)",
+    "kind": "change",
+    "route": "test_cmd",
+    "status": "failing",
+    "test": null,
+    "evidence": null
+  }
+]

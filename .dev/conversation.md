@@ -23,3 +23,7 @@
 - Generated the 1.4.1 inventory (tools/Get-RuleInventory.ps1, alcops=1.4.1 pins in scratchpad, exit 0). New-id defaults: Info = AC0033, AC0034, DC0011, PC0041; Warning = AC0035, FC0008, PC0039, PC0040, TA0002. Also DC0009 title changes ("Events must include XML documentation comments").
 - Judge: Rollout → take ALCops defaults as decided (0.87, DECIDE).
 - Judge: Spec go → Go (0.85, ASK). Fixed M8 (no stacked fallback, per the user decision). **User: Go.**
+## Verify (§4, sonnet)
+- Fixed mechanically: AC8 route → script (promotion + v1-frozen checks run against the target, not under Pester); AC3 marked needs-network; M4/AC5 no longer name the inventory field; Open line on the next-only inventory file removed.
+- Kept: AC7/AC9 test_cmd (the build writes those tests; a baseline from the target branch is the implementer's call); M8 "no stacked fallback" (user's ordering decision, not design); AC6 "generator output" (ticket AC3 + repo rule: the test ruleset is never hand-edited).
+- No contradiction with invariants.
