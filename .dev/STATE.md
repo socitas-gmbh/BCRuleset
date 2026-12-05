@@ -8,12 +8,12 @@ lint_cmd: none
 baseline: green Pester 135 passed, 0 failed, 1 skipped
 ac_proof: test_cmd
 docs_path: GitHub/socitas-gmbh/BCRuleset/issue-23
-ticket_seen: 2026-12-05T08:44:52Z
+ticket_seen: 2026-12-05T08:44:54Z
 route: spec
 design_model: opus
 phase: spec-drafted
-last_step: routed
-spec_approved: no
+last_step: spec
+spec_approved: yes
 worktree: /home/trto/so-vm/BCRuleset--23-v2-direct-change-with-next
 tags: ruleset
 state_active_move: error-label-create
