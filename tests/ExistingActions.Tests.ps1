@@ -77,4 +77,18 @@ Describe 'Test-ExistingActions' {
         $r.ExitCode | Should -Be 1
         $r.Output | Should -Match 'LC0098 removed'
     }
+    It 'exits 1 when BaseRef is not a commit' {
+        $repo = New-Repo
+        Invoke-G $repo @('commit', '-q', '--allow-empty', '-m', 'x')
+        $r = Invoke-Tool -Script $script:Tool -Arguments @{ BaseRef = 'nosuchref'; RepoRoot = $repo }
+        $r.ExitCode | Should -Be 1
+        $r.Output | Should -Match 'not a commit'
+    }
+    It 'exits 1 when no app ruleset exists at BaseRef' {
+        $repo = New-Repo
+        Invoke-G $repo @('rm', '-q', '-r', 'v2'); Invoke-G $repo @('commit', '-q', '-m', 'drop'); Invoke-G $repo @('tag', 'empty')
+        $r = Invoke-Tool -Script $script:Tool -Arguments @{ BaseRef = 'empty'; RepoRoot = $repo }
+        $r.ExitCode | Should -Be 1
+        $r.Output | Should -Match 'nothing was compared'
+    }
 }

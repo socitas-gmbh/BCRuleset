@@ -21,10 +21,14 @@ try {
         foreach ($r in ((@($t) -join "`n") | ConvertFrom-Json).rules) { $map[[string]$r.id] = [string]$r.action }
         $map
     }
+    $null = git rev-parse --verify --quiet "$BaseRef^{commit}"
+    if ($LASTEXITCODE -ne 0) { Write-Output "BaseRef '$BaseRef' is not a commit"; exit 1 }
     $bad = [System.Collections.Generic.List[string]]::new()
+    $compared = 0
     foreach ($f in $files) {
         $base = Get-Actions $BaseRef $f
         if ($null -eq $base) { continue }
+        $compared++
         $head = Get-Actions 'HEAD' $f
         if ($null -eq $head) { $bad.Add("$f was deleted"); continue }
         foreach ($id in ($base.Keys | Sort-Object)) {
@@ -32,6 +36,7 @@ try {
             elseif ($head[$id] -ne $base[$id]) { $bad.Add("${f}: $id changed from $($base[$id]) to $($head[$id])") }
         }
     }
+    if ($compared -eq 0) { Write-Output "none of the app rulesets exists at '$BaseRef': nothing was compared"; exit 1 }
     if ($bad.Count -gt 0) { $bad | ForEach-Object { Write-Output $_ }; exit 1 }
     Write-Output 'existing rule actions unchanged'
     exit 0
