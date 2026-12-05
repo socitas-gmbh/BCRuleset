@@ -45,11 +45,11 @@ Describe 'AC6 - v2 change docs describe both routes' {
         $script:Changes | Should -Match 'Vorschau-zuerst-Route'
     }
     It 'v2-aenderungen.md states the one-PR route has no preview and no impact report' {
-        $script:Changes | Should -Match '(?s)Ein-PR-Route.{0,600}ohne Vorschau und ohne Impact-Report'
+        $script:Changes | Should -Match 'Ein-PR-Route landet \*\*ohne Vorschau und ohne Impact-Report\*\*'
     }
     It 'v2.md names both routes and the missing preview of the one-PR route' {
         $script:Overview | Should -Match 'Ein-PR-Route'
         $script:Overview | Should -Match 'Vorschau-zuerst-Route'
-        $script:Overview | Should -Match '(?s)Ein-PR-Route.{0,600}ohne Vorschau'
+        $script:Overview | Should -Match 'Ein-PR-Route\*\*.{0,200}ohne Vorschau'
     }
 }

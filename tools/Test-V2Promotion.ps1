@@ -35,17 +35,18 @@ try {
         if ($changed -contains $f) { $bad.Add("$f is frozen (v1) and must not change") }
     }
     function Get-FileText([string] $file) {
-        if (-not (Test-Path -LiteralPath $file)) { return $null }
-        return ((Get-Content -Raw -LiteralPath $file) -replace "`r`n", "`n").TrimEnd("`n")
+        $t = git show "HEAD:$file" 2>$null
+        if ($LASTEXITCODE -ne 0) { return $null }
+        return ((@($t) -join "`n") -replace "`r`n", "`n").TrimEnd("`n")
     }
     foreach ($cur in $pairs.Keys) {
         if ($changed -notcontains $cur) { continue }
         $next = $pairs[$cur]
         $nextBase = Get-BaseText $next
         $nextHead = Get-FileText $next
-        if ($null -eq $nextBase -and $null -eq $nextHead) { $bad.Add("$cur changed but $next exists neither in this PR nor on $BaseRef"); continue }
         $new = Get-FileText $cur
         if ($null -eq $new) { $bad.Add("$cur was deleted"); continue }
+        if ($null -eq $nextBase -and $null -eq $nextHead) { $bad.Add("$cur changed but $next exists neither in this PR nor on $BaseRef"); continue }
         if ($new -ne $nextBase -and $new -ne $nextHead) { $bad.Add("$cur does not equal $next, neither as in this PR nor as of $BaseRef (change the next file in the same PR, or promote the next file first)") }
     }
     if ($bad.Count -gt 0) { $bad | ForEach-Object { Write-Output $_ }; exit 1 }

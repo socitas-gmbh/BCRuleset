@@ -108,12 +108,15 @@ Describe 'Test-V2Promotion - one-PR route (v2 and next change together)' {
         $r = Invoke-Gate $repo
         $r.ExitCode | Should -Be 1 -Because $r.Output
     }
-    It 'exits 1 when v2 changed and its next file was deleted in the PR and is missing on the base' {
+    It 'exits 1 naming the file when its next file exists neither in the PR nor on the base' {
         $repo = New-Repo
         Remove-Item (Join-Path $repo 'v2/next/SOCITAS.analyzers.v2.next.json')
+        Invoke-G $repo @('add', '-A'); Invoke-G $repo @('commit', '-q', '-m', 'drop next'); Invoke-G $repo @('tag', '-f', 'base')
         Put $repo 'v2/SOCITAS.analyzers.v2.json' 'x'
         $r = Invoke-Gate $repo
         $r.ExitCode | Should -Be 1 -Because $r.Output
+        $r.Output | Should -Match 'exists neither'
+        $r.Output | Should -Match ([regex]::Escape('v2/SOCITAS.analyzers.v2.json'))
     }
 }
 
