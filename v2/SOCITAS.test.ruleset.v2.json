@@ -1313,8 +1313,8 @@
     },
     {
       "id": "PC0038",
-      "action": "Info",
-      "justification": "Not all code paths return a value. Entered at the ALCops default severity, to be tightened once measured."
+      "action": "None",
+      "justification": "Not all code paths return a value. Disabled by SOCITAS decision: the rule is not enabled in the v1 ruleset."
     },
     {
       "id": "PC0039",

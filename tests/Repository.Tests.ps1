@@ -308,3 +308,30 @@ Describe 'ALCops 1.4.1 bump (#22)' {
         $d | Should -Not -Match '1\.3\.1'
     }
 }
+
+Describe 'Turn off PC0038 (#27)' {
+    BeforeAll {
+        function Rule($file, $id) { (Load $file).rules | Where-Object id -eq $id }
+    }
+
+    # AC1
+    It 'AC1: PC0038 is None in <f> and the justification states the decision and that v1 does not enable it' -ForEach @(
+        @{ f = 'SOCITAS.ruleset.preview.json' }, @{ f = 'v2/SOCITAS.ruleset.v2.json' }, @{ f = 'v2/next/SOCITAS.ruleset.v2.next.json' }) {
+        $r = Rule $f 'PC0038'
+        $r | Should -Not -BeNullOrEmpty
+        $r.action | Should -BeExactly 'None'
+        $r.justification | Should -Match 'Disabled by SOCITAS decision'
+        $r.justification | Should -Match 'not enabled in the v1 ruleset'
+    }
+
+    # AC2
+    It 'AC2: PC0038 is None in the generated test ruleset <f>' -ForEach @(
+        @{ f = 'v2/SOCITAS.test.ruleset.v2.json' }, @{ f = 'v2/next/SOCITAS.test.ruleset.v2.next.json' }) {
+        (Rule $f 'PC0038').action | Should -BeExactly 'None'
+    }
+
+    It 'the frozen v1 rulesets do not list PC0038' -ForEach @(
+        @{ f = 'SOCITAS.ruleset.json' }, @{ f = 'SOCITAS.test.ruleset.json' }) {
+        Rule $f 'PC0038' | Should -BeNullOrEmpty
+    }
+}
