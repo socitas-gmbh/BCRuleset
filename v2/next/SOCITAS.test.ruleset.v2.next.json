@@ -1308,8 +1308,8 @@
     },
     {
       "id": "PC0037",
-      "action": "Warning",
-      "justification": "Use Validate() instead of direct field assignment. Entered at the ALCops default severity, to be tightened once measured."
+      "action": "None",
+      "justification": "Test relaxation (v1 SC0002): SC0002 is superseded by ALCops PlatformCop PC0037 (Use Validate() instead of direct field assignment) in v2; tests assign fields directly on purpose so Validate does not fire business logic, so PC0037 is relaxed in the test ruleset."
     },
     {
       "id": "PC0038",
@@ -2044,7 +2044,7 @@
     {
       "id": "SC0002",
       "action": "None",
-      "justification": "Test relaxation (v1 SC0002): SocitasCopV2 SC0002 (field assignments should use Validate) exists in 1.0.0 with the same intent; tests assign fields directly on purpose so Validate does not fire business logic."
+      "justification": "Disabled by SOCITAS decision: superseded by ALCops PlatformCop PC0037 (Use Validate() instead of direct field assignment)."
     },
     {
       "id": "SC0003",
@@ -2203,8 +2203,8 @@
     },
     {
       "id": "SC0034",
-      "action": "Warning",
-      "justification": "Added in v2 with the default severity of SocitasCopV2 (Warning): Do not run validation or triggers on a temporary buffer"
+      "action": "None",
+      "justification": "Disabled by SOCITAS decision: superseded by ALCops PlatformCop PC0027 and LinterCop LC0040; SocitasCopV2 1.0.0 SC0034 conflicts with PC0037 on TableType = Temporary tables."
     },
     {
       "id": "SC0035",

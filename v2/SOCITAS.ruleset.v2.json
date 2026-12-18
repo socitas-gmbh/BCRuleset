@@ -2043,8 +2043,8 @@
     },
     {
       "id": "SC0002",
-      "action": "Warning",
-      "justification": "Added in v2 with the default severity of SocitasCopV2 (Warning): Field assignments should use Validate"
+      "action": "None",
+      "justification": "Disabled by SOCITAS decision: superseded by ALCops PlatformCop PC0037 (Use Validate() instead of direct field assignment)."
     },
     {
       "id": "SC0003",
@@ -2203,8 +2203,8 @@
     },
     {
       "id": "SC0034",
-      "action": "Warning",
-      "justification": "Added in v2 with the default severity of SocitasCopV2 (Warning): Do not run validation or triggers on a temporary buffer"
+      "action": "None",
+      "justification": "Disabled by SOCITAS decision: superseded by ALCops PlatformCop PC0027 and LinterCop LC0040; SocitasCopV2 1.0.0 SC0034 conflicts with PC0037 on TableType = Temporary tables."
     },
     {
       "id": "SC0035",
