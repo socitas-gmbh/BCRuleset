@@ -70,11 +70,11 @@
     "id": "SC0002",
     "v1TestAction": "None",
     "v1AppAction": null,
-    "decision": "kept",
+    "decision": "remapped",
     "v2Ids": [
-      "SC0002"
+      "PC0037"
     ],
-    "reason": "SocitasCopV2 SC0002 (field assignments should use Validate) exists in 1.0.0 with the same intent; tests assign fields directly on purpose so Validate does not fire business logic."
+    "reason": "SC0002 is superseded by ALCops PlatformCop PC0037 (Use Validate() instead of direct field assignment) in v2; tests assign fields directly on purpose so Validate does not fire business logic, so PC0037 is relaxed in the test ruleset."
   },
   {
     "id": "SC0042",

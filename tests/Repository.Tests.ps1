@@ -335,3 +335,40 @@ Describe 'Turn off PC0038 (#27)' {
         Rule $f 'PC0038' | Should -BeNullOrEmpty
     }
 }
+
+Describe 'Disable SC0002 and SC0034 in favor of ALCops PC0037/PC0027/LC0040' {
+    BeforeAll {
+        function Rule($file, $id) { (Load $file).rules | Where-Object id -eq $id }
+    }
+
+    It 'SC0002 is None in <f> because PC0037 supersedes it' -ForEach @(
+        @{ f = 'v2/SOCITAS.ruleset.v2.json' }, @{ f = 'v2/next/SOCITAS.ruleset.v2.next.json' }) {
+        $r = Rule $f 'SC0002'
+        $r | Should -Not -BeNullOrEmpty
+        $r.action | Should -BeExactly 'None'
+        $r.justification | Should -Match 'PC0037'
+    }
+
+    It 'SC0034 is None in <f> because PC0027 and LC0040 supersede it' -ForEach @(
+        @{ f = 'v2/SOCITAS.ruleset.v2.json' }, @{ f = 'v2/next/SOCITAS.ruleset.v2.next.json' }) {
+        $r = Rule $f 'SC0034'
+        $r | Should -Not -BeNullOrEmpty
+        $r.action | Should -BeExactly 'None'
+        $r.justification | Should -Match 'PC0027'
+        $r.justification | Should -Match 'LC0040'
+    }
+
+    It 'PC0037, PC0027 and LC0040 stay Warning in app ruleset <f>' -ForEach @(
+        @{ f = 'v2/SOCITAS.ruleset.v2.json' }, @{ f = 'v2/next/SOCITAS.ruleset.v2.next.json' }) {
+        (Rule $f 'PC0037').action | Should -BeExactly 'Warning'
+        (Rule $f 'PC0027').action | Should -BeExactly 'Warning'
+        (Rule $f 'LC0040').action | Should -BeExactly 'Warning'
+    }
+
+    It 'PC0037, SC0002 and SC0034 are None in generated test ruleset <f>' -ForEach @(
+        @{ f = 'v2/SOCITAS.test.ruleset.v2.json' }, @{ f = 'v2/next/SOCITAS.test.ruleset.v2.next.json' }) {
+        (Rule $f 'PC0037').action | Should -BeExactly 'None'
+        (Rule $f 'SC0002').action | Should -BeExactly 'None'
+        (Rule $f 'SC0034').action | Should -BeExactly 'None'
+    }
+}
