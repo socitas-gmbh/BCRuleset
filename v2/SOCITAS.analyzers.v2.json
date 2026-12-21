@@ -1,8 +1,8 @@
 {
-  "revision": 2,
+  "revision": 3,
   "alCompiler": "18.0.43.1464",
   "alcops": "1.4.1",
-  "socitasCopV2": "1.0.0",
+  "socitasCopV2": "1.2.0",
   "testCop": "0.1.0",
   "appAnalyzers": [
     "${analyzerFolder}ALCops.Common.dll",
