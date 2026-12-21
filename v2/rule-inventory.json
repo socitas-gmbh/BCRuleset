@@ -2,7 +2,7 @@
   "pins": {
     "alCompiler": "18.0.43.1464",
     "alcops": "1.4.1",
-    "socitasCopV2": "1.0.0",
+    "socitasCopV2": "1.2.0",
     "testCop": "0.1.0"
   },
   "analyzers": {
@@ -685,11 +685,6 @@
         "title": "Event subscriber procedures must be named <Action>_<EventName>"
       },
       {
-        "id": "SC0005",
-        "defaultSeverity": "Warning",
-        "title": "Use SetLoadFields for performance-critical record reads"
-      },
-      {
         "id": "SC0006",
         "defaultSeverity": "Warning",
         "title": "Do not call Modify() inside an OnValidate trigger"
@@ -888,6 +883,41 @@
         "id": "SC0045",
         "defaultSeverity": "Warning",
         "title": "Avoid LockTimeout"
+      },
+      {
+        "id": "SC0046",
+        "defaultSeverity": "Warning",
+        "title": "Empty block braces belong on the declaration line"
+      },
+      {
+        "id": "SC0047",
+        "defaultSeverity": "Warning",
+        "title": "Do not compare a Boolean against a literal"
+      },
+      {
+        "id": "SC0048",
+        "defaultSeverity": "Warning",
+        "title": "Variables and labels used by a single procedure should be local"
+      },
+      {
+        "id": "SC0049",
+        "defaultSeverity": "Warning",
+        "title": "Check, set and register the same upgrade tag"
+      },
+      {
+        "id": "SC0050",
+        "defaultSeverity": "Warning",
+        "title": "Quote an identifier only when it needs quotes"
+      },
+      {
+        "id": "SC0051",
+        "defaultSeverity": "Warning",
+        "title": "Remove empty triggers"
+      },
+      {
+        "id": "SC0052",
+        "defaultSeverity": "Warning",
+        "title": "Do not clear fields with Init before Modify"
       }
     ],
     "BusinessCentral.TestCop": [

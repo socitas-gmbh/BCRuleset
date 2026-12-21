@@ -2057,11 +2057,6 @@
       "justification": "Added in v2 with the default severity of SocitasCopV2 (Warning): Event subscriber procedures must be named <Action>_<EventName>"
     },
     {
-      "id": "SC0005",
-      "action": "Warning",
-      "justification": "Added in v2 with the default severity of SocitasCopV2 (Warning): Use SetLoadFields for performance-critical record reads"
-    },
-    {
       "id": "SC0006",
       "action": "Warning",
       "justification": "Added in v2 with the default severity of SocitasCopV2 (Warning): Do not call Modify() inside an OnValidate trigger"
@@ -2260,6 +2255,41 @@
       "id": "SC0045",
       "action": "Warning",
       "justification": "Added in v2 with the default severity of SocitasCopV2 (Warning): Avoid LockTimeout"
+    },
+    {
+      "id": "SC0046",
+      "action": "Warning",
+      "justification": "Empty block braces belong on the declaration line. Entered at the SocitasCopV2 default severity, to be tightened once measured."
+    },
+    {
+      "id": "SC0047",
+      "action": "Warning",
+      "justification": "Do not compare a Boolean against a literal. Entered at the SocitasCopV2 default severity, to be tightened once measured."
+    },
+    {
+      "id": "SC0048",
+      "action": "Warning",
+      "justification": "Variables and labels used by a single procedure should be local. Entered at the SocitasCopV2 default severity, to be tightened once measured."
+    },
+    {
+      "id": "SC0049",
+      "action": "Warning",
+      "justification": "Check, set and register the same upgrade tag. Entered at the SocitasCopV2 default severity, to be tightened once measured."
+    },
+    {
+      "id": "SC0050",
+      "action": "Warning",
+      "justification": "Quote an identifier only when it needs quotes. Entered at the SocitasCopV2 default severity, to be tightened once measured."
+    },
+    {
+      "id": "SC0051",
+      "action": "Warning",
+      "justification": "Remove empty triggers. Entered at the SocitasCopV2 default severity, to be tightened once measured."
+    },
+    {
+      "id": "SC0052",
+      "action": "Warning",
+      "justification": "Do not clear fields with Init before Modify. Entered at the SocitasCopV2 default severity, to be tightened once measured."
     },
     {
       "id": "ST0001",
