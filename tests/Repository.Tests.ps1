@@ -407,3 +407,69 @@ Describe 'SocitasCopV2 1.2.0 bump' {
         (Get-Content -Raw (P 'docs/v2.md')) | Should -Match '\| SocitasCopV2 \| 1\.3\.0 \|'
     }
 }
+
+# ---- AppSource ruleset (#26) -------------------------------------------------------------------------------
+# Own files without an include: nothing from the standard v2 ruleset flows in, so the decisions are pinned here.
+Describe 'AppSource ruleset (#26)' {
+    BeforeAll {
+        $script:AsAppFilter = { param($n) $n -notmatch 'TestCop|PerTenantExtensionCop' }
+        $script:AsTestFilter = { param($n) $n -notmatch 'PerTenantExtensionCop' }
+        function AsRule($file, $id) { (Load $file).rules | Where-Object id -eq $id }
+        # next files are compared with the inventory for the next pins (same rule as AC10)
+        function AsInventory($file) { if ($file -match '\.next\.json$' -and (Test-Path (P 'v2/rule-inventory.next.json'))) { 'v2/rule-inventory.next.json' } else { 'v2/rule-inventory.json' } }
+        function AsInvIds($file, [scriptblock]$Filter) {
+            @(foreach ($prop in (Load (AsInventory $file)).analyzers.PSObject.Properties) { if (& $Filter $prop.Name) { $prop.Value | ForEach-Object id } })
+        }
+    }
+
+    It '<f> contains no PTE rule' -ForEach @(
+        @{ f = 'v2/appsource/SOCITAS.ruleset.v2.json' }, @{ f = 'v2/appsource/SOCITAS.test.ruleset.v2.json' },
+        @{ f = 'v2/appsource/next/SOCITAS.ruleset.v2.next.json' }, @{ f = 'v2/appsource/next/SOCITAS.test.ruleset.v2.next.json' }) {
+        $ids = RuleIds $f
+        $ids.Count | Should -BeGreaterThan 0
+        @($ids | Where-Object { $_ -like 'PTE*' }) | Should -BeNullOrEmpty
+    }
+
+    It '<f> has the id set of the inventory without PerTenantExtensionCop, no duplicates, every action set' -ForEach @(
+        @{ f = 'v2/appsource/SOCITAS.ruleset.v2.json'; test = $false }, @{ f = 'v2/appsource/SOCITAS.test.ruleset.v2.json'; test = $true },
+        @{ f = 'v2/appsource/next/SOCITAS.ruleset.v2.next.json'; test = $false }, @{ f = 'v2/appsource/next/SOCITAS.test.ruleset.v2.next.json'; test = $true }) {
+        $rules = (Load $f).rules
+        $ids = @($rules | ForEach-Object id)
+        @($ids | Group-Object | Where-Object Count -gt 1 | ForEach-Object Name) | Should -BeNullOrEmpty
+        $expected = AsInvIds $f $(if ($test) { $script:AsTestFilter } else { $script:AsAppFilter })
+        $expected.Count | Should -BeGreaterThan 52
+        @(Compare-Object ($expected | Sort-Object -Unique) ($ids | Sort-Object -Unique)) | Should -BeNullOrEmpty
+        @($rules | Where-Object { -not $_.action }) | Should -BeNullOrEmpty
+    }
+
+    It '<test> equals the output of Build-TestRuleset.ps1 with the AppSource test rules (never hand-edited)' -ForEach @(
+        @{ app = 'v2/appsource/SOCITAS.ruleset.v2.json'; test = 'v2/appsource/SOCITAS.test.ruleset.v2.json' },
+        @{ app = 'v2/appsource/next/SOCITAS.ruleset.v2.next.json'; test = 'v2/appsource/next/SOCITAS.test.ruleset.v2.next.json' }) {
+        $out = Join-Path $TestDrive (Split-Path -Leaf $test)
+        $r = Invoke-Tool -Script (P 'tools/Build-TestRuleset.ps1') -Arguments @{
+            AppRulesetPath = (P $app); RelaxationsPath = (P 'v2/test-relaxations.json'); TestRulesPath = (P 'v2/appsource/test-rules.json'); OutPath = $out }
+        $r.ExitCode | Should -Be 0 -Because $r.Output
+        $norm = { param($f) (Get-Content -Raw $f) -replace "`r`n", "`n" }
+        (& $norm $out) | Should -BeExactly (& $norm (P $test))
+    }
+
+    It '<id> is <action> in <f> and the justification names AppSource' -ForEach @(
+        foreach ($f in 'v2/appsource/SOCITAS.ruleset.v2.json', 'v2/appsource/next/SOCITAS.ruleset.v2.next.json') {
+            @{ f = $f; id = 'AS0053'; action = 'Error' }, @{ f = $f; id = 'AS0084'; action = 'Error' }
+            @{ f = $f; id = 'AS0085'; action = 'Error' }, @{ f = $f; id = 'AS0092'; action = 'Warning' }
+            @{ f = $f; id = 'AS0094'; action = 'Error' }, @{ f = $f; id = 'AS0099'; action = 'Error' }
+            @{ f = $f; id = 'AS0103'; action = 'Error' }, @{ f = $f; id = 'AS0138'; action = 'Warning' }
+        }) {
+        $r = AsRule $f $id
+        $r | Should -Not -BeNullOrEmpty
+        $r.action | Should -BeExactly $action
+        $r.justification | Should -Match 'AppSource:'
+    }
+
+    It 'AS0084 and AS0092 are None and ST0001 is Error in test ruleset <f>' -ForEach @(
+        @{ f = 'v2/appsource/SOCITAS.test.ruleset.v2.json' }, @{ f = 'v2/appsource/next/SOCITAS.test.ruleset.v2.next.json' }) {
+        (AsRule $f 'AS0084').action | Should -BeExactly 'None'
+        (AsRule $f 'AS0092').action | Should -BeExactly 'None'
+        (AsRule $f 'ST0001').action | Should -BeExactly 'Error'
+    }
+}

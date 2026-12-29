@@ -1,0 +1,19 @@
+{
+  "rules": [
+    {
+      "id": "ST0001",
+      "action": "Error",
+      "justification": "Test procedures must follow Given/When/Then; TestCop's own default severity."
+    },
+    {
+      "id": "AS0084",
+      "action": "None",
+      "justification": "Test apps are not submitted to AppSource and use ID ranges outside the AppSource range (e.g. 95000-99999)."
+    },
+    {
+      "id": "AS0092",
+      "action": "None",
+      "justification": "Test apps are not submitted to AppSource and need no Azure Application Insights resource."
+    }
+  ]
+}
