@@ -24,7 +24,7 @@ BeforeAll {
 Describe 'v2 inventory' {
     It 'exists' { P 'v2/rule-inventory.json' | Should -Exist }
 
-    It 'lists exactly the SocitasCopV2 ids of the pinned release (v1.2.0 DiagnosticIds.cs: SC0001..SC0052, SC0005 retired)' {
+    It 'lists exactly the SocitasCopV2 ids of the pinned release (v1.3.0 DiagnosticIds.cs: SC0001..SC0052, SC0005 retired)' {
         $inv = Load 'v2/rule-inventory.json'
         $key = $inv.analyzers.PSObject.Properties.Name | Where-Object { $_ -match 'SocitasCopV2' }
         $key | Should -Not -BeNullOrEmpty
@@ -130,9 +130,9 @@ Describe 'AC5 - analyzer pins' {
 
     It 'v2/SOCITAS.analyzers.v2.json exists' { P 'v2/SOCITAS.analyzers.v2.json' | Should -Exist }
 
-    It 'pins alcops 1.4.1, socitasCopV2 1.2.0, testCop 0.1.0 exactly' {
+    It 'pins alcops 1.4.1, socitasCopV2 1.3.0, testCop 0.1.0 exactly' {
         $script:Pins.alcops | Should -BeExactly '1.4.1'
-        $script:Pins.socitasCopV2 | Should -BeExactly '1.2.0'
+        $script:Pins.socitasCopV2 | Should -BeExactly '1.3.0'
         $script:Pins.testCop | Should -BeExactly '0.1.0'
     }
 
@@ -286,7 +286,7 @@ Describe 'ALCops 1.4.1 bump (#22)' {
         $p = Load $f
         $p.alcops | Should -BeExactly '1.4.1'
         $p.alCompiler | Should -BeExactly '18.0.43.1464'
-        $p.socitasCopV2 | Should -BeExactly '1.2.0'
+        $p.socitasCopV2 | Should -BeExactly '1.3.0'
         $p.testCop | Should -BeExactly '0.1.0'
     }
 
@@ -336,17 +336,25 @@ Describe 'Turn off PC0038 (#27)' {
     }
 }
 
-Describe 'Disable SC0002 and SC0034 in favor of ALCops PC0037/PC0027/LC0040' {
+Describe 'SC0002 instead of PC0037; SC0034 disabled in favor of ALCops PC0027/LC0040' {
     BeforeAll {
         function Rule($file, $id) { (Load $file).rules | Where-Object id -eq $id }
     }
 
-    It 'SC0002 is None in <f> because PC0037 supersedes it' -ForEach @(
+    It 'SC0002 is Warning in <f> and accepts a comment' -ForEach @(
         @{ f = 'v2/SOCITAS.ruleset.v2.json' }, @{ f = 'v2/next/SOCITAS.ruleset.v2.next.json' }) {
         $r = Rule $f 'SC0002'
         $r | Should -Not -BeNullOrEmpty
+        $r.action | Should -BeExactly 'Warning'
+        $r.justification | Should -Match 'comment'
+    }
+
+    It 'PC0037 is None in <f> because SC0002 supersedes it' -ForEach @(
+        @{ f = 'v2/SOCITAS.ruleset.v2.json' }, @{ f = 'v2/next/SOCITAS.ruleset.v2.next.json' },
+        @{ f = 'SOCITAS.ruleset.preview.json' }) {
+        $r = Rule $f 'PC0037'
         $r.action | Should -BeExactly 'None'
-        $r.justification | Should -Match 'PC0037'
+        $r.justification | Should -Match 'SC0002'
     }
 
     It 'SC0034 is None in <f> because PC0027 and LC0040 supersede it' -ForEach @(
@@ -358,9 +366,8 @@ Describe 'Disable SC0002 and SC0034 in favor of ALCops PC0037/PC0027/LC0040' {
         $r.justification | Should -Match 'LC0040'
     }
 
-    It 'PC0037, PC0027 and LC0040 stay Warning in app ruleset <f>' -ForEach @(
+    It 'PC0027 and LC0040 stay Warning in app ruleset <f>' -ForEach @(
         @{ f = 'v2/SOCITAS.ruleset.v2.json' }, @{ f = 'v2/next/SOCITAS.ruleset.v2.next.json' }) {
-        (Rule $f 'PC0037').action | Should -BeExactly 'Warning'
         (Rule $f 'PC0027').action | Should -BeExactly 'Warning'
         (Rule $f 'LC0040').action | Should -BeExactly 'Warning'
     }
@@ -396,7 +403,7 @@ Describe 'SocitasCopV2 1.2.0 bump' {
         $r.justification | Should -Match 'Entered at the SocitasCopV2 default severity'
     }
 
-    It 'docs/v2.md names SocitasCopV2 1.2.0' {
-        (Get-Content -Raw (P 'docs/v2.md')) | Should -Match '\| SocitasCopV2 \| 1\.2\.0 \|'
+    It 'docs/v2.md names SocitasCopV2 1.3.0' {
+        (Get-Content -Raw (P 'docs/v2.md')) | Should -Match '\| SocitasCopV2 \| 1\.3\.0 \|'
     }
 }

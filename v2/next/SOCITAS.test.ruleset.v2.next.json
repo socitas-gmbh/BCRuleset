@@ -1309,7 +1309,7 @@
     {
       "id": "PC0037",
       "action": "None",
-      "justification": "Test relaxation (v1 SC0002): SC0002 is superseded by ALCops PlatformCop PC0037 (Use Validate() instead of direct field assignment) in v2; tests assign fields directly on purpose so Validate does not fire business logic, so PC0037 is relaxed in the test ruleset."
+      "justification": "Disabled by SOCITAS decision: superseded by SocitasCopV2 SC0002, which accepts a comment as justification for skipping Validate()."
     },
     {
       "id": "PC0038",
@@ -2044,7 +2044,7 @@
     {
       "id": "SC0002",
       "action": "None",
-      "justification": "Disabled by SOCITAS decision: superseded by ALCops PlatformCop PC0037 (Use Validate() instead of direct field assignment)."
+      "justification": "Test relaxation (v1 SC0002): SocitasCopV2 SC0002 (field assignments should use Validate or carry a comment) is the active rule in v2; tests assign fields directly on purpose so Validate does not fire business logic."
     },
     {
       "id": "SC0003",
