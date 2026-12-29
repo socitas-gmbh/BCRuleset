@@ -1308,8 +1308,8 @@
     },
     {
       "id": "PC0037",
-      "action": "Warning",
-      "justification": "Use Validate() instead of direct field assignment. Entered at the ALCops default severity, to be tightened once measured."
+      "action": "None",
+      "justification": "Disabled by SOCITAS decision: superseded by SocitasCopV2 SC0002, which accepts a comment as justification for skipping Validate()."
     },
     {
       "id": "PC0038",
@@ -2043,8 +2043,8 @@
     },
     {
       "id": "SC0002",
-      "action": "None",
-      "justification": "Disabled by SOCITAS decision: superseded by ALCops PlatformCop PC0037 (Use Validate() instead of direct field assignment)."
+      "action": "Warning",
+      "justification": "Field assignments should use Validate, or carry a comment that explains why not (one per block of assignments). Enabled by SOCITAS decision instead of ALCops PC0037, which accepts no comment."
     },
     {
       "id": "SC0003",
