@@ -72,6 +72,42 @@ jobs:
           ./tools/Test-RulesetCoverage.ps1 -RulesetPath v2/next/SOCITAS.test.ruleset.v2.next.json -InventoryPath $invPath
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
+      - name: Coverage - AppSource app ruleset against the app analyzers without PerTenantExtensionCop
+        shell: pwsh
+        run: |
+          $inv = Get-Content -Raw v2/rule-inventory.json | ConvertFrom-Json
+          $app = @($inv.analyzers.PSObject.Properties.Name | Where-Object { $_ -notmatch 'TestCop|PerTenantExtensionCop' })
+          ./tools/Test-RulesetCoverage.ps1 -RulesetPath v2/appsource/SOCITAS.ruleset.v2.json -InventoryPath v2/rule-inventory.json -Analyzers $app
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Coverage - AppSource test ruleset against all analyzers without PerTenantExtensionCop
+        shell: pwsh
+        run: |
+          $inv = Get-Content -Raw v2/rule-inventory.json | ConvertFrom-Json
+          $test = @($inv.analyzers.PSObject.Properties.Name | Where-Object { $_ -notmatch 'PerTenantExtensionCop' })
+          ./tools/Test-RulesetCoverage.ps1 -RulesetPath v2/appsource/SOCITAS.test.ruleset.v2.json -InventoryPath v2/rule-inventory.json -Analyzers $test
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Coverage - next AppSource app ruleset against the app analyzers without PerTenantExtensionCop
+        shell: pwsh
+        run: |
+          # inventory generated from the next pins by the next coverage steps above
+          $invPath = "$env:RUNNER_TEMP/rule-inventory.next.json"
+          $inv = Get-Content -Raw $invPath | ConvertFrom-Json
+          $app = @($inv.analyzers.PSObject.Properties.Name | Where-Object { $_ -notmatch 'TestCop|PerTenantExtensionCop' })
+          ./tools/Test-RulesetCoverage.ps1 -RulesetPath v2/appsource/next/SOCITAS.ruleset.v2.next.json -InventoryPath $invPath -Analyzers $app
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Coverage - next AppSource test ruleset against all analyzers without PerTenantExtensionCop
+        shell: pwsh
+        run: |
+          # inventory generated from the next pins by the next coverage steps above
+          $invPath = "$env:RUNNER_TEMP/rule-inventory.next.json"
+          $inv = Get-Content -Raw $invPath | ConvertFrom-Json
+          $test = @($inv.analyzers.PSObject.Properties.Name | Where-Object { $_ -notmatch 'PerTenantExtensionCop' })
+          ./tools/Test-RulesetCoverage.ps1 -RulesetPath v2/appsource/next/SOCITAS.test.ruleset.v2.next.json -InventoryPath $invPath -Analyzers $test
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
       - name: Test relaxations are recorded
         shell: pwsh
         run: |
@@ -93,6 +129,22 @@ jobs:
           $a = (Get-Content -Raw v2/next/SOCITAS.test.ruleset.v2.next.json) -replace "`r`n", "`n"
           $b = (Get-Content -Raw "$env:RUNNER_TEMP/test.ruleset.v2.next.json") -replace "`r`n", "`n"
           if ($a -ne $b) { Write-Host '::error::v2/next/SOCITAS.test.ruleset.v2.next.json is not the generator output (never hand-edit it)'; exit 1 }
+
+      - name: AppSource test ruleset equals the generator output
+        shell: pwsh
+        run: |
+          ./tools/Build-TestRuleset.ps1 -AppRulesetPath v2/appsource/SOCITAS.ruleset.v2.json -RelaxationsPath v2/test-relaxations.json -TestRulesPath v2/appsource/test-rules.json -OutPath "$env:RUNNER_TEMP/appsource.test.ruleset.v2.json"
+          $a = (Get-Content -Raw v2/appsource/SOCITAS.test.ruleset.v2.json) -replace "`r`n", "`n"
+          $b = (Get-Content -Raw "$env:RUNNER_TEMP/appsource.test.ruleset.v2.json") -replace "`r`n", "`n"
+          if ($a -ne $b) { Write-Host '::error::v2/appsource/SOCITAS.test.ruleset.v2.json is not the generator output (never hand-edit it)'; exit 1 }
+
+      - name: Next AppSource test ruleset equals the generator output
+        shell: pwsh
+        run: |
+          ./tools/Build-TestRuleset.ps1 -AppRulesetPath v2/appsource/next/SOCITAS.ruleset.v2.next.json -RelaxationsPath v2/test-relaxations.json -TestRulesPath v2/appsource/test-rules.json -OutPath "$env:RUNNER_TEMP/appsource.test.ruleset.v2.next.json"
+          $a = (Get-Content -Raw v2/appsource/next/SOCITAS.test.ruleset.v2.next.json) -replace "`r`n", "`n"
+          $b = (Get-Content -Raw "$env:RUNNER_TEMP/appsource.test.ruleset.v2.next.json") -replace "`r`n", "`n"
+          if ($a -ne $b) { Write-Host '::error::v2/appsource/next/SOCITAS.test.ruleset.v2.next.json is not the generator output (never hand-edit it)'; exit 1 }
 
       - name: v2 change must equal its own next file (in this PR or on the base)
         if: github.event_name == 'pull_request'

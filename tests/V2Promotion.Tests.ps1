@@ -5,7 +5,7 @@
 #  - "Equals next as of BaseRef" = content of <name>.v2.json at HEAD == content of <name>.v2.next.json at BaseRef,
 #    compared per pair (ruleset, test ruleset, analyzers); equal to the next file at BaseRef (promotion) OR to the next file at HEAD (one-PR change).
 #  - Offending file names are printed on stdout/stderr (exit 1); exit 0 otherwise.
-#  - Only the 5 governed files matter; any other changed file is irrelevant.
+#  - Only the 7 governed files matter (2 v1, 3 v2, 2 v2/appsource); any other changed file is irrelevant.
 
 BeforeAll {
     . (Join-Path $PSScriptRoot 'TestHelpers.ps1')
@@ -30,6 +30,10 @@ BeforeAll {
         foreach ($p in $script:Pairs) {
             Put $repo "v2/$p.v2.json" "$p current"
             Put $repo "v2/next/$p.v2.next.json" "$p proposal"
+        }
+        foreach ($p in 'SOCITAS.ruleset', 'SOCITAS.test.ruleset') {
+            Put $repo "v2/appsource/$p.v2.json" "appsource $p current"
+            Put $repo "v2/appsource/next/$p.v2.next.json" "appsource $p proposal"
         }
         Invoke-G $repo @('add', '-A'); Invoke-G $repo @('commit', '-q', '-m', 'base'); Invoke-G $repo @('tag', 'base')
         $repo
@@ -169,5 +173,37 @@ Describe 'Test-V2Promotion - v1 is frozen' {
         Put $repo 'SOCITAS.ruleset.json' 'v1 changed'
         $r = Invoke-Gate $repo
         $r.ExitCode | Should -Be 1 -Because $r.Output
+    }
+}
+
+# The AppSource files have their own next files under v2/appsource/next (#26).
+Describe 'Test-V2Promotion - AppSource pairs' {
+    It 'exits 0 for a promotion: v2/appsource/<p>.v2.json now equals its next file of the base' -ForEach @(
+        @{ p = 'SOCITAS.ruleset' }, @{ p = 'SOCITAS.test.ruleset' }) {
+        $repo = New-Repo; Put $repo "v2/appsource/$p.v2.json" (Get-Text $repo "v2/appsource/next/$p.v2.next.json").TrimEnd()
+        $r = Invoke-Gate $repo
+        $r.ExitCode | Should -Be 0 -Because $r.Output
+    }
+    It 'exits 0 when v2/appsource/<p>.v2.json and its next file change to the same content' -ForEach @(
+        @{ p = 'SOCITAS.ruleset' }, @{ p = 'SOCITAS.test.ruleset' }) {
+        $repo = New-Repo
+        Put $repo "v2/appsource/next/$p.v2.next.json" "$p new"
+        Put $repo "v2/appsource/$p.v2.json" "$p new"
+        $r = Invoke-Gate $repo
+        $r.ExitCode | Should -Be 0 -Because $r.Output
+    }
+    It 'exits 1 naming v2/appsource/<p>.v2.json when only that file is edited' -ForEach @(
+        @{ p = 'SOCITAS.ruleset' }, @{ p = 'SOCITAS.test.ruleset' }) {
+        $repo = New-Repo; Put $repo "v2/appsource/$p.v2.json" 'hand edit'
+        $r = Invoke-Gate $repo
+        $r.ExitCode | Should -Be 1 -Because $r.Output
+        $r.Output | Should -Match ([regex]::Escape("v2/appsource/$p.v2.json"))
+    }
+    It 'exits 1 when v2/appsource/<p>.v2.json equals the STANDARD next file' -ForEach @(
+        @{ p = 'SOCITAS.ruleset' }, @{ p = 'SOCITAS.test.ruleset' }) {
+        $repo = New-Repo; Put $repo "v2/appsource/$p.v2.json" (Get-Text $repo "v2/next/$p.v2.next.json").TrimEnd()
+        $r = Invoke-Gate $repo
+        $r.ExitCode | Should -Be 1 -Because $r.Output
+        $r.Output | Should -Match ([regex]::Escape("v2/appsource/$p.v2.json"))
     }
 }

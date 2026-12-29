@@ -17,6 +17,8 @@ try {
         'v2/SOCITAS.ruleset.v2.json'      = 'v2/next/SOCITAS.ruleset.v2.next.json'
         'v2/SOCITAS.test.ruleset.v2.json' = 'v2/next/SOCITAS.test.ruleset.v2.next.json'
         'v2/SOCITAS.analyzers.v2.json'    = 'v2/next/SOCITAS.analyzers.v2.next.json'
+        'v2/appsource/SOCITAS.ruleset.v2.json'      = 'v2/appsource/next/SOCITAS.ruleset.v2.next.json'
+        'v2/appsource/SOCITAS.test.ruleset.v2.json' = 'v2/appsource/next/SOCITAS.test.ruleset.v2.next.json'
     }
     $frozen = @('SOCITAS.ruleset.json', 'SOCITAS.test.ruleset.json')
 
